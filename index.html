@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>Florêncio Eletricista - Sistema Profissional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: linear-gradient(135deg, #0a0f1e 0%, #0f172a 100%);
+            color: #eef2ff;
+            padding: 20px;
+            padding-bottom: 100px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            padding: 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .subtitle {
+            color: #fbbf24;
+            font-size: 0.75rem;
+            margin-top: -4px;
+            opacity: 0.9;
+        }
+        .offline-badge {
+            background: #1f2937;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: #fbbf24;
+            border: 1px solid #f59e0b;
+        }
+
+        /* MENU PRINCIPAL */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 40px;
+        }
+        .big-btn {
+            background: linear-gradient(135deg, #1e293b, #111827);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            border-radius: 24px;
+            padding: 18px 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #e2e8ff;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .big-btn:active { transform: scale(0.96); background: #1e2a3a; }
+        .big-btn.whatsapp { border-color: #25D366; color: #25D366; }
+        .big-btn.calculator { border-color: #3b82f6; color: #3b82f6; }
+        .big-btn.finance { border-color: #10b981; color: #10b981; }
+
+        /* MODAIS */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.96);
+            z-index: 1000;
+            overflow-y: auto;
+            backdrop-filter: blur(4px);
+        }
+        .modal-content {
+            background: linear-gradient(135deg, #0f172a, #0a0f1e);
+            border-radius: 32px;
+            width: 92%;
+            max-width: 580px;
+            margin: 20px auto;
+            padding: 32px 28px;
+            border: 2px solid #f59e0b;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            animation: modalSlideIn 0.3s ease;
+        }
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .modal-content h2 {
+            margin-bottom: 28px;
+            font-size: 1.8rem;
+            border-left: 6px solid #f59e0b;
+            padding-left: 18px;
+            color: #fbbf24;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .close-modal {
+            float: right;
+            font-size: 36px;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 0 12px;
+            transition: 0.3s;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .close-modal:hover {
+            background: #334155;
+            color: #fbbf24;
+        }
+        
+        /* FORMULÁRIOS */
+        .form-group { margin-bottom: 22px; }
+        label { 
+            display: block; 
+            margin-bottom: 10px; 
+            font-weight: 600; 
+            color: #fbbf24; 
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 16px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 20px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #f59e0b;
+            box-shadow: 0 0 10px rgba(245,158,11,0.3);
+            background: #253247;
+        }
+        
+        /* BOTÕES */
+        button {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            border: none;
+            padding: 16px 28px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: #0a0f1e;
+            margin-top: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            min-width: 120px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(245,158,11,0.3);
+        }
+        button:active { transform: translateY(0); }
+        .btn-secondary { background: linear-gradient(135deg, #334155, #1e293b); color: white; }
+        .btn-whatsapp { background: linear-gradient(135deg, #25D366, #128C7E); color: white; }
+        .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+        .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+        .btn-info { background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; }
+        
+        /* CARDS */
+        .card-item {
+            background: linear-gradient(135deg, #1e293b, #162136);
+            margin: 14px 0;
+            padding: 18px;
+            border-radius: 20px;
+            border-left: 5px solid #f59e0b;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .card-item:hover {
+            transform: translateX(5px);
+        }
+        .dashboard-card {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            padding: 24px;
+            border-radius: 24px;
+            margin: 14px 0;
+            text-align: center;
+            border: 1px solid rgba(245,158,11,0.3);
+        }
+        .dashboard-value {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #fbbf24;
+        }
+        .finance-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px;
+            border-bottom: 1px solid #334155;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 1rem;
+        }
+        .material-lista-item {
+            background: linear-gradient(135deg, #1e293b, #162136);
+            margin: 12px 0;
+            padding: 16px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 1rem;
+        }
+        .search-box {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .search-box input { flex: 1; min-width: 160px; }
+        .search-box button { margin-top: 0; padding: 14px 20px; }
+        .button-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+        
+        /* CALCULADORA */
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-top: 24px;
+        }
+        .calc-btn {
+            background: linear-gradient(135deg, #1e293b, #162136);
+            border: 1px solid #334155;
+            padding: 22px;
+            font-size: 1.4rem;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .calc-btn:active { 
+            background: #f59e0b; 
+            color: #0a0f1e; 
+            transform: scale(0.95);
+        }
+        .calc-display {
+            background: #1e293b;
+            padding: 28px;
+            border-radius: 24px;
+            font-size: 2.5rem;
+            text-align: right;
+            font-family: monospace;
+            margin-bottom: 24px;
+            border: 2px solid #f59e0b;
+            word-break: break-all;
+        }
+        
+        .assinatura-area {
+            border: 2px dashed #f59e0b;
+            padding: 22px;
+            text-align: center;
+            border-radius: 24px;
+            margin: 16px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: rgba(245,158,11,0.1);
+            font-size: 1rem;
+        }
+        .total-materiais { 
+            background: linear-gradient(135deg, #f59e0b, #d97706); 
+            color: #0a0f1e; 
+            padding: 16px; 
+            border-radius: 24px; 
+            font-weight: bold; 
+            text-align: center; 
+            margin: 18px 0;
+            font-size: 1.1rem;
+        }
+        .contatos-rapidos { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+        .contato-chip { 
+            background: linear-gradient(135deg, #25D366, #128C7E); 
+            color: white; 
+            padding: 10px 20px; 
+            border-radius: 50px; 
+            font-size: 0.9rem; 
+            font-weight: bold; 
+            cursor: pointer; 
+            transition: all 0.3s;
+        }
+        hr { border-color: #334155; margin: 24px 0; }
+        footer { 
+            text-align: center; 
+            font-size: 0.75rem; 
+            margin-top: 40px; 
+            color: #64748b;
+            padding: 20px;
+            border-top: 1px solid #334155;
+        }
+        .result-box { 
+            background: linear-gradient(135deg, #0f172a, #0a0f1e); 
+            border: 1px solid #f59e0b; 
+            padding: 18px; 
+            border-radius: 24px; 
+            margin: 18px 0; 
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+        
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 10px;
+        }
+        
+        @media (max-width: 480px) {
+            body { padding: 12px; }
+            .big-btn { font-size: 0.85rem; padding: 14px 4px; }
+            .modal-content { padding: 20px; margin: 15px auto; }
+            h1 { font-size: 1.4rem; }
+            .dashboard-value { font-size: 1.6rem; }
+            button { padding: 12px 20px; font-size: 0.9rem; }
+            input, select, textarea { padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div>
+            <h1>⚡ Florêncio Eletricista</h1>
+            <div class="subtitle">Sistema Profissional de Gestão</div>
+        </div>
+        <div class="offline-badge">📴 OFFLINE • SEGURO</div>
+    </div>
+
+    <div class="menu-grid">
+        <div class="big-btn" onclick="abrirModal('servicoModal')">🔧 Serviços</div>
+        <div class="big-btn" onclick="abrirModal('eletricoModal')">⚡ Cálculo</div>
+        <div class="big-btn" onclick="abrirModal('clientesModal')">👥 Clientes</div>
+        <div class="big-btn" onclick="abrirModal('orcamentoModal')">💰 Orçamento</div>
+        <div class="big-btn" onclick="abrirModal('agendaModal')">📅 Agenda</div>
+        <div class="big-btn" onclick="abrirModal('reciboModal')">🧾 Recibo</div>
+        <div class="big-btn" onclick="abrirModal('materiaisModal')">🧱 Materiais</div>
+        <div class="big-btn whatsapp" onclick="abrirModal('whatsappModal')">📱 WhatsApp</div>
+        <div class="big-btn calculator" onclick="abrirModal('calculadoraModal')">🧮 Calculadora</div>
+        <div class="big-btn finance" onclick="abrirModal('dashboardModal')">📈 Dashboard</div>
+        <div class="big-btn finance" onclick="abrirModal('faturamentoModal')">💰 Faturamento</div>
+        <div class="big-btn finance" onclick="abrirModal('fechamentoModal')">📅 Fechamento</div>
+    </div>
+    <footer>💾 Dados salvos localmente • Cadastro completo de clientes</footer>
+</div>
+
+<!-- MODAL CLIENTES (NOVO) -->
+<div id="clientesModal" class="modal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="fecharModal('clientesModal')">&times;</button>
+        <h2>👥 Cadastro de Clientes</h2>
+        
+        <div class="form-group">
+            <label>🔍 Buscar cliente</label>
+            <div class="search-box">
+                <input type="text" id="buscaCliente" placeholder="Digite o nome para buscar">
+                <button onclick="buscarCliente()" class="btn-info">Buscar</button>
+            </div>
+            <div id="resultadoBuscaCliente" style="display:none"></div>
+        </div>
+        
+        <hr>
+        <h3>📝 Novo Cliente</h3>
+        <div class="form-group"><label>👤 Nome completo</label><input type="text" id="clienteNome" placeholder="Nome do cliente"></div>
+        <div class="form-group"><label>📱 WhatsApp</label><input type="tel" id="clienteWhatsApp" placeholder="(11) 99999-9999"></div>
+        <div class="form-group"><label>📍 Endereço</label><input type="text" id="clienteEndereco" placeholder="Rua, número, bairro, cidade"></div>
+        <div class="form-group"><label>📝 Observações</label><textarea id="clienteObs" rows="2" placeholder="Informações adicionais"></textarea></div>
+        
+        <div class="button-group">
+            <button onclick="salvarCliente()">💾 Salvar Cliente</button>
+            <button onclick="listarClientes()" class="btn-secondary">📋 Ver todos</button>
+        </div>
+        
+        <hr>
+        <h3>📋 Clientes Cadastrados</h3>
+        <div id="listaClientesDiv"></div>
+    </div>
+</div>
+
+<!-- MODAL SERVIÇOS -->
+<div id="servicoModal" class="modal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="fecharModal('servicoModal')">&times;</button>
+        <h2>🔧 Gestão de Serviços</h2>
+        <div class="form-group"><label>📋 Nome da Obra</label><input type="text" id="servicoNome" placeholder="Ex: Residência Silva"></div>
+        <div class="form-group"><label>👤 Cliente</label>
+            <select id="servicoClienteSelect" onchange="carregarDadosClienteServico()">
+                <option value="">Selecione um cliente</option>
+            </select>
+        </div>
+        <div class="form-group"><label>📱 WhatsApp</label><input type="tel" id="servicoWhatsApp" placeholder="(11) 99999-9999"></div>
+        <div class="form-group"><label>📍 Endereço</label><input type="text" id="servicoEndereco" placeholder="Rua, número, bairro"></div>
+        <div class="form-group"><label>📅 Data Início</label><input type="date" id="servicoDataInicio"></div>
+        <div class="form-group"><label>📌 Status</label><select id="servicoStatus"><option>Planejamento</option><option>Em andamento</option><option>Concluído</option></select></div>
+        <div class="form-group"><label>💰 Valor (R$)</label><input type="number" id="servicoValor" placeholder="0,00" step="0.01"></div>
+        <div class="button-group">
+            <button onclick="salvarServico()">💾 Salvar Serviço</button>
+            <button onclick="listarServicos()" class="btn-secondary">📋 Ver serviços</button>
+        </div>
+        <div id="listaServicosDiv"></div>
+    </div>
+</div>
+
+<!-- MODAL MATERIAIS -->
+<div id="materiaisModal" class="modal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="fecharModal('materiaisModal')">&times;</button>
+        <h2>🧱 Lista de Materiais da Obra</h2>
+        <div class="form-group"><label>🏗️ Nome da Obra/Cliente</label><input type="text" id="obraNome" placeholder="Ex: Residência Silva"></div>
+        <div class="form-group"><label>📅 Data da Compra</label><input type="date" id="dataCompra"></div>
+        <div class="form-group">
+            <label>➕ Adicionar Material</label>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <input type="text" id="novoMaterialNome" placeholder="Nome do material" style="flex: 2">
+                <input type="number" id="novoMaterialQtd" placeholder="Quantidade" style="width: 100px">
+                <button onclick="adicionarMaterialLista()" class="btn-success" style="margin-top:0">+ Adicionar</button>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>📋 Materiais Rápidos</label>
+            <div id="materiaisRapidosLista" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+        </div>
+        <hr>
+        <h3>📦 Materiais da Obra</h3>
+        <div id="listaMateriaisObra"></div>
+        <div class="total-materiais" id="totalMateriaisObra">📦 Total de Itens: 0</div>
+        <div class="fornecedor-box" style="background: linear-gradient(135deg, #1e293b, #162136); padding: 18px; border-radius: 24px; margin: 18px 0;">
+            <label>📱 WhatsApp do Fornecedor</label>
+            <input type="tel" id="fornecedorWhatsApp" placeholder="(11) 99999-9999">
+            <button onclick="enviarListaFornecedor()" class="btn-whatsapp" style="width:100%">📤 Enviar Lista ao Fornecedor</button>
+        </div>
+        <div class="button-group">
+            <button onclick="salvarListaMateriais()" class="btn-secondary">💾 Salvar Lista</button>
+            <button onclick="limparListaMateriais()" class="btn-danger">🗑️ Limpar Lista</button>
+            <button onclick="carregarListasSalvas()" class="btn-info">📋 Carregar Listas</button>
+        </div>
+        <div id="listasSalvasDiv" style="margin-top: 18px;"></div>
+    </div>
+</div>
+
+<!-- DEMAIS MODAIS -->
+<div id="eletricoModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="fecharModal('eletricoModal')">&times;</button><h2>⚡ Cálculo Elétrico</h2>
+<div class="form-group"><label>⚡ Potência (W)</label><input type="number" id="potenciaCalc" placeholder="8000"></div>
+<div class="form-group"><label>🔌 Tensão (V)</label><input type="number" id="tensaoCalc" value="220"></div>
+<div class="form-group"><label>📏 Distância (m)</label><input type="number" id="distanciaCalc" value="15"></div>
+<div class="form-group"><label>📐 Área (m²)</label><input type="number" id="areaCalc" placeholder="120"></div>
+<button onclick="calcularEletrico()">🔧 Calcular</button>
+<div id="resultadoCalc" class="result-box"></div>
+<div class="button-group">
+    <button onclick="gerarMateriaisCalculo()" class="btn-secondary">📦 Gerar Materiais</button>
+    <button onclick="fecharModal('eletricoModal');abrirModal('materiaisModal')" class="btn-success">💰 Ver Materiais</button>
+</div></div></div>
+
+<div id="orcamentoModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="fecharModal('orcamentoModal')">&times;</button><h2>💰 Orçamento</h2>
+<div class="form-group"><label>👤 Cliente</label><select id="orcClienteSelect" onchange="carregarDadosClienteOrcamento()"><option value="">Selecione um cliente</option></select></div>
+<div class="form-group"><label>📱 WhatsApp</label><input type="tel" id="orcTelefone" placeholder="(11) 99999-9999"></div>
+<div class="form-group"><label>🧰 Mão de obra (R$)</label><input type="number" id="maoDeObra" value="200" step="0.01"></div>
+<div id="listaMateriaisOrc"></div>
+<button onclick="adicionarMaterialOrc()" class="btn-secondary">+ Adicionar material</button>
+<div class="total-materiais" id="totalMateriaisOrc">💰 Total Materiais: R$ 0.00</div>
+<div class="form-group"><label>🎯 Desconto (R$)</label><input type="number" id="descontoOrc" value="0" step="0.01"></div>
+<div class="card-item"><strong>💰 TOTAL GERAL: R$ <span id="totalOrcamento">0.00</span></strong></div>
+<div class="button-group">
+    <button onclick="atualizarOrcamento()">🔄 Atualizar</button>
+    <button onclick="gerarPDFOrcamento()">📄 PDF</button>
+    <button onclick="salvarFaturaOrcamento()" class="btn-success">💰 Salvar Fatura</button>
+    <button onclick="enviarOrcamentoWhats()" class="btn-whatsapp">📱 WhatsApp</button>
+</div></div></div>
+
+<div id="agendaModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="fecharModal('agendaModal')">&times;</button><h2>📅 Agenda</h2>
+<div class="form-group"><label>👤 Cliente</label><select id="agendaClienteSelect" onchange="carregarDadosClienteAgenda()"><option value="">Selecione um cliente</option></select></div>
+<div class="form-group"><label>📱 WhatsApp</label><input type="tel" id="agendaWhatsApp" placeholder="(11) 99999-9999"></div>
+<div class="form-group"><label>📅 Data/Hora</label><input type="datetime-local" id="agendaData"></div>
+<div class="form-group"><label>📌 Status</label><select id="agendaStatus"><option>Agendado</option><option>Confirmado</option><option>Concluído</option></select></div>
+<button onclick="salvarAgenda()">💾 Salvar</button>
+<div id="listaAgendaDiv"></div></div></div>
+
+<div id="reciboModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="fecharModal('reciboModal')">&times;</button><h2>🧾 Recibo</h2>
+<div class="form-group"><label>👤 Cliente</label><select id="reciboClienteSelect" onchange="carregarDadosClienteRecibo()"><option value="">Selecione um cliente</option></select></div>
+<div class="form-group"><label>📱 WhatsApp</label><input type="tel" id="reciboTelefone" placeholder="(11) 99999-9999"></div>
+<div class="form-group"><label>🔧 Serviço realizado</label><textarea id="reciboServico" rows="3" placeholder="Descreva o serviço"></textarea></div>
+<div class="form-group"><label>💰 Valor (R$)</label><input type="number" id="reciboValor" placeholder="0,00" step="0.01"></div>
+<div class="assinatura-area" onclick="assinarRecibo()">✍️ Toque para assinar digitalmente</div>
+<input type="text" id="assinaturaNome" placeholder="Assinatura">
+<div class="button-group">
+    <button onclick="gerarPDFRecibo()">📄 PDF</button>
+    <button onclick="enviarReciboWhats()" class="btn-whatsapp">📱 WhatsApp</button>
+</div></div></div>
+
+<div id="whatsappModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="fecharModal('whatsappModal')">&times;</button><h2>📱 WhatsApp Rápido</h2>
+<div class="search-box"><input type="text" id="buscaContatoWhats" placeholder="Buscar cliente"><button onclick="buscarContatoWhats()" class="btn-info">Buscar</button></div>
+<div id="contatosRapidosDiv" class="contatos-rapidos"></div>
+<div class="form-group"><label>📱 Número</label><input type="tel" id="whatsNumero" placeholder="11999999999"></div>
+<div class="form-group"><label>💬 Mensagem</label><textarea id="whatsMensagem" rows="4" placeholder="Digite sua mensagem"></textarea></div>
+<button onclick="enviarWhatsApp()" class="btn-whatsapp">📤 Enviar Mensagem</button>
+<div class="button-group">
+    <button onclick="setarModeloOrcamento()" class="btn-secondary">💰 Modelo Orçamento</button>
+    <button onclick="setarModeloRecibo()" class="btn-secondary">🧾 Modelo Recibo</button>
+    <button onclick="setarModeloLembrete()" class="btn-secondary">📅 Modelo Lembrete</button>
+</div></div></div>
+
+<div id="calculadoraModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="fecharModal('calculadoraModal')">&times;</button><h2>🧮 Calculadora</h2>
+<div class="calc-display" id="calcDisplay">0</div>
+<div class="calc-buttons">
+    <div class="calc-btn" onclick="calcClick('7')">7</div><div class="calc-btn" onclick="calcClick('8')">8</div><div class="calc-btn" onclick="calcClick('9')">9</div><div class="calc-btn" onclick="calcClick('/')">÷</div>
+    <div class="calc-btn" onclick="calcClick('4')">4</div><div class="calc-btn" onclick="calcClick('5')">5</div><div class="calc-btn" onclick="calcClick('6')">6</div><div class="calc-btn" onclick="calcClick('*')">×</div>
+    <div class="calc-btn" onclick="calcClick('1')">1</div><div class="calc-btn" onclick="calcClick('2')">2</div><div class="calc-btn" onclick="calcClick('3')">3</div><div class="calc-btn" onclick="calcClick('-')">-</div>
+    <div class="calc-btn" onclick="calcClick('0')">0</div><div class="calc-btn" onclick="calcClick('.')">.</div><div class="calc-btn" onclick="calcClick('=')">=</div><div class="calc-btn" onclick="calcClick('+')">+</div>
+    <div class="calc-btn" onclick="calcClick('C')">C</div><div class="calc-btn" onclick="calcClick('CE')">CE</div>
+</div></div></div>
+
+<div id="dashboardModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="fecharModal('dashboardModal')">&times;</button><h2>📈 Dashboard Financeiro</h2>
+<div id="dashboardContent"></div>
+<button onclick="atualizarDashboard()" class="btn-success">🔄 Atualizar</button></div></div>
+
+<div id="faturamentoModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="fecharModal('faturamentoModal')">&times;</button><h2>💰 Faturamento</h2>
+<div class="form-group"><label>📅 Período</label><select id="periodoFatura" onchange="carregarFaturamento()"><option value="mes">Mês atual</option><option value="ano">Ano</option><option value="todos">Todos</option></select></div>
+<div id="faturamentoContent"></div>
+<button onclick="gerarRelatorioFatura()" class="btn-secondary">📄 Gerar Relatório</button></div></div>
+
+<div id="fechamentoModal" class="modal"><div class="modal-content"><button class="close-modal" onclick="fecharModal('fechamentoModal')">&times;</button><h2>📅 Fechamento Mensal</h2>
+<div class="form-group"><label>📆 Selecione o mês</label><input type="month" id="mesFechamentoInput" onchange="carregarFechamentoMensal()"></div>
+<div id="fechamentoContent"></div>
+<button onclick="gerarPDFFechamento()" class="btn-secondary">📄 Gerar PDF</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// ==================== VARIÁVEIS GLOBAIS ====================
+let materiaisObra = [];
+let materiaisOrcamento = [];
+let servicos = [];
+let agenda = [];
+let faturas = [];
+let clientes = [];
+let listasSalvas = [];
+
+// Calculadora
+let calcValor = "0";
+let calcOperador = null;
+let calcValorAnterior = null;
+let calcLimparDisplay = false;
+
+// ==================== CLIENTES (NOVO MÓDULO) ====================
+function carregarClientes() {
+    let c = localStorage.getItem("florencio_clientes");
+    if(c) clientes = JSON.parse(c);
+    else clientes = [];
+    return clientes;
+}
+
+function salvarClientesStorage() {
+    localStorage.setItem("florencio_clientes", JSON.stringify(clientes));
+}
+
+function salvarCliente() {
+    let nome = document.getElementById("clienteNome").value;
+    let whats = document.getElementById("clienteWhatsApp").value;
+    let endereco = document.getElementById("clienteEndereco").value;
+    let obs = document.getElementById("clienteObs").value;
+    
+    if(!nome) { alert("👤 Digite o nome do cliente!"); return; }
+    
+    let clienteExistente = clientes.find(c => c.nome.toLowerCase() === nome.toLowerCase());
+    if(clienteExistente) {
+        if(confirm("⚠️ Cliente já existe! Deseja atualizar os dados?")) {
+            clienteExistente.whatsApp = whats;
+            clienteExistente.endereco = endereco;
+            clienteExistente.obs = obs;
+            salvarClientesStorage();
+            alert("✅ Cliente atualizado com sucesso!");
+        }
+    } else {
+        clientes.push({
+            id: Date.now(),
+            nome: nome,
+            whatsApp: whats,
+            endereco: endereco,
+            obs: obs,
+            dataCadastro: new Date().toISOString().slice(0,10)
+        });
+        salvarClientesStorage();
+        alert("✅ Cliente cadastrado com sucesso!");
+    }
+    
+    document.getElementById("clienteNome").value = "";
+    document.getElementById("clienteWhatsApp").value = "";
+    document.getElementById("clienteEndereco").value = "";
+    document.getElementById("clienteObs").value = "";
+    
+    listarClientes();
+    atualizarSelectsClientes();
+}
+
+function listarClientes() {
+    let div = document.getElementById("listaClientesDiv");
+    if(!div) return;
+    carregarClientes();
+    
+    if(clientes.length === 0) {
+        div.innerHTML = "<div class='card-item'>📭 Nenhum cliente cadastrado</div>";
+        return;
+    }
+    
+    div.innerHTML = "<h3>📋 Clientes Cadastrados</h3>" + clientes.slice(-10).reverse().map(c => `
+        <div class="card-item" onclick="carregarClienteEdicao(${c.id})">
+            <strong>👤 ${c.nome}</strong><br>
+            📱 ${c.whatsApp || "NÃO INFORMADO"}<br>
+            📍 ${c.endereco || "NÃO INFORMADO"}<br>
+            📅 Cadastro: ${c.dataCadastro || "N/A"}
+            <button onclick="event.stopPropagation(); excluirCliente(${c.id})" class="btn-danger" style="margin-top:8px; padding:8px 16px">🗑️ Excluir</button>
+            <button onclick="event.stopPropagation(); enviarWhatsAppNumero('${c.whatsApp}', 'Olá ${c.nome}! Aqui é o Florêncio Eletricista. Como posso ajudar? ⚡')" class="btn-whatsapp" style="margin-top:8px; padding:8px 16px">📱 WhatsApp</button>
+        </div>
+    `).join("");
+}
+
+function carregarClienteEdicao(id) {
+    let c = clientes.find(c => c.id === id);
+    if(c) {
+        document.getElementById("clienteNome").value = c.nome;
+        document.getElementById("clienteWhatsApp").value = c.whatsApp || "";
+        document.getElementById("clienteEndereco").value = c.endereco || "";
+        document.getElementById("clienteObs").value = c.obs || "";
+        alert(`📋 Cliente "${c.nome}" carregado para edição!`);
+    }
+}
+
+function excluirCliente(id) {
+    if(confirm("⚠️ Tem certeza que deseja excluir este cliente?")) {
+        clientes = clientes.filter(c => c.id !== id);
+        salvarClientesStorage();
+        listarClientes();
+        atualizarSelectsClientes();
+        alert("✅ Cliente excluído!");
+    }
+}
+
+function buscarCliente() {
+    let busca = document.getElementById("buscaCliente").value.toLowerCase();
+    let resultados = clientes.filter(c => c.nome.toLowerCase().includes(busca));
+    let div = document.getElementById("resultadoBuscaCliente");
+    
+    if(resultados.length === 0 || !busca) { div.style.display = "none"; return; }
+    
+    div.style.display = "block";
+    div.innerHTML = resultados.map(c => `
+        <div class="card-item" onclick="selecionarClienteBusca('${c.nome}', '${c.whatsApp}', '${c.endereco}')">
+            <strong>👤 ${c.nome}</strong><br>
+            📱 ${c.whatsApp || "N/A"}<br>
+            📍 ${c.endereco || "N/A"}
+        </div>
+    `).join("");
+}
+
+function selecionarClienteBusca(nome, whats, endereco) {
+    document.getElementById("clienteNome").value = nome;
+    document.getElementById("clienteWhatsApp").value = whats;
+    document.getElementById("clienteEndereco").value = endereco;
+    document.getElementById("resultadoBuscaCliente").style.display = "none";
+    document.getElementById("buscaCliente").value = "";
+    alert(`👤 Cliente "${nome}" selecionado!`);
+}
+
+function atualizarSelectsClientes() {
+    carregarClientes();
+    let selects = ["servicoClienteSelect", "orcClienteSelect", "agendaClienteSelect", "reciboClienteSelect"];
+    selects.forEach(id => {
+        let select = document.getElementById(id);
+        if(select) {
+            select.innerHTML = '<option value="">Selecione um cliente</option>' + 
+                clientes.map(c => `<option value="${c.id}">${c.nome} - ${c.whatsApp || "Sem WhatsApp"}</option>`).join("");
+        }
+    });
+}
+
+function carregarDadosClienteServico() {
+    let select = document.getElementById("servicoClienteSelect");
+    let id = parseInt(select.value);
+    let cliente = clientes.find(c => c.id === id);
+    if(cliente) {
+        document.getElementById("servicoWhatsApp").value = cliente.whatsApp || "";
+        document.getElementById("servicoEndereco").value = cliente.endereco || "";
+        document.getElementById("servicoNome").value = `Obra - ${cliente.nome}`;
+    }
+}
+
+function carregarDadosClienteOrcamento() {
+    let select = document.getElementById("orcClienteSelect");
+    let id = parseInt(select.value);
+    let cliente = clientes.find(c => c.id === id);
+    if(cliente) {
+        document.getElementById("orcTelefone").value = cliente.whatsApp || "";
+    }
+}
+
+function carregarDadosClienteAgenda() {
+    let select = document.getElementById("agendaClienteSelect");
+    let id = parseInt(select.value);
+    let cliente = clientes.find(c => c.id === id);
+    if(cliente) {
+        document.getElementById("agendaWhatsApp").value = cliente.whatsApp || "";
+    }
+}
+
+function carregarDadosClienteRecibo() {
+    let select = document.getElementById("reciboClienteSelect");
+    let id = parseInt(select.value);
+    let cliente = clientes.find(c => c.id === id);
+    if(cliente) {
+        document.getElementById("reciboTelefone").value = cliente.whatsApp || "";
+    }
+}
+
+// ==================== MODAIS ====================
+function abrirModal(id) {
+    document.getElementById(id).style.display = "block";
+    
+    if(id === 'materiaisModal') { 
+        renderListaMateriaisObra();
+        renderMateriaisRapidos();
+        carregarListasSalvas();
+        document.getElementById("dataCompra").value = new Date().toISOString().slice(0,10);
+    }
+    if(id === 'agendaModal') renderAgenda();
+    if(id === 'servicoModal') { listarServicos(); atualizarSelectsClientes(); }
+    if(id === 'clientesModal') { listarClientes(); }
+    if(id === 'dashboardModal') atualizarDashboard();
+    if(id === 'faturamentoModal') carregarFaturamento();
+    if(id === 'fechamentoModal') { 
+        document.getElementById("mesFechamentoInput").value = new Date().toISOString().slice(0,7);
+        carregarFechamentoMensal();
+    }
+    if(id === 'orcamentoModal') { renderMateriaisOrcamento(); calcTotalOrcamento(); atualizarSelectsClientes(); }
+    if(id === 'whatsappModal') carregarContatosRapidos();
+    if(id === 'reciboModal') atualizarSelectsClientes();
+}
+function fecharModal(id) { 
+    document.getElementById(id).style.display = "none"; 
+}
+window.onclick = function(e) { 
+    if(e.target.classList.contains('modal')) {
+        e.target.style.display = "none";
+    }
+}
+
+// ==================== SERVIÇOS ====================
+function salvarServico() {
+    let select = document.getElementById("servicoClienteSelect");
+    let clienteId = parseInt(select.value);
+    let clienteNome = select.options[select.selectedIndex]?.text || "";
+    
+    let s = { 
+        id:Date.now(), 
+        nome:document.getElementById("servicoNome").value,
+        clienteId: clienteId || null,
+        cliente: clienteNome,
+        whatsApp:document.getElementById("servicoWhatsApp").value, 
+        endereco:document.getElementById("servicoEndereco").value, 
+        dataInicio:document.getElementById("servicoDataInicio").value, 
+        status:document.getElementById("servicoStatus").value, 
+        valor:parseFloat(document.getElementById("servicoValor").value)||0 
+    };
+    if(!s.nome) { alert("⚠️ Digite o nome da obra!"); return; }
+    servicos.push(s);
+    localStorage.setItem("florencio_servicos", JSON.stringify(servicos));
+    listarServicos();
+    alert("✅ Serviço salvo com sucesso!");
+    document.getElementById("servicoNome").value = "";
+    document.getElementById("servicoValor").value = "";
+}
+function listarServicos() {
+    let div = document.getElementById("listaServicosDiv");
+    if(!div) return;
+    let s = localStorage.getItem("florencio_servicos");
+    if(s) servicos = JSON.parse(s);
+    if(servicos.length===0) { div.innerHTML="<div class='card-item'>📭 Nenhum serviço cadastrado</div>"; return; }
+    div.innerHTML = "<h3>📋 Últimos serviços</h3>" + servicos.slice(-5).reverse().map(s=>`<div class="card-item" onclick="carregarServicoEdicao(${s.id})"><strong>🏗️ ${s.nome}</strong><br>👤 ${s.cliente||"N/A"} | 📌 ${s.status} | 💰 R$ ${(s.valor||0).toFixed(2)}</div>`).join("");
+}
+function carregarServicoEdicao(id) {
+    let s = servicos.find(s=>s.id===id);
+    if(s) {
+        document.getElementById("servicoNome").value = s.nome;
+        document.getElementById("servicoWhatsApp").value = s.whatsApp||"";
+        document.getElementById("servicoEndereco").value = s.endereco||"";
+        document.getElementById("servicoValor").value = s.valor||0;
+        alert("📋 Serviço carregado para edição!");
+    }
+}
+
+// ==================== MATERIAIS DA OBRA ====================
+function adicionarMaterialLista() {
+    let nome = document.getElementById("novoMaterialNome").value;
+    let qtd = parseInt(document.getElementById("novoMaterialQtd").value);
+    if(!nome) { alert("📦 Digite o nome do material!"); return; }
+    if(isNaN(qtd)||qtd<=0) { alert("🔢 Digite uma quantidade válida!"); return; }
+    materiaisObra.push({id:Date.now(), nome, quantidade:qtd});
+    document.getElementById("novoMaterialNome").value = "";
+    document.getElementById("novoMaterialQtd").value = "";
+    renderListaMateriaisObra();
+    alert(`✅ ${nome} adicionado à lista!`);
+}
+function removerMaterialObra(i) { materiaisObra.splice(i,1); renderListaMateriaisObra(); }
+function renderListaMateriaisObra() {
+    let div = document.getElementById("listaMateriaisObra");
+    if(!div) return;
+    if(materiaisObra.length===0) { div.innerHTML="<div class='card-item'>📭 Nenhum material adicionado.</div>"; document.getElementById("totalMateriaisObra").innerHTML="📦 Total de Itens: 0"; return; }
+    let total=0;
+    div.innerHTML = materiaisObra.map((m,i)=>{ total+=m.quantidade; return `<div class="material-lista-item"><span><strong>📦 ${m.nome}</strong></span><span class="material-quantidade">${m.quantidade} un</span><button onclick="removerMaterialObra(${i})" class="btn-danger" style="padding:8px 16px">🗑️ Remover</button></div>`; }).join("");
+    document.getElementById("totalMateriaisObra").innerHTML = `📦 Total de Itens: ${total}`;
+}
+function renderMateriaisRapidos() {
+    let div = document.getElementById("materiaisRapidosLista");
+    if(!div) return;
+    let r = ["Cabo 2.5mm", "Cabo 4mm", "Tomada 10A", "Disjuntor 20A", "Interruptor", "Caixa 4x2", "Conduíte 20mm", "Fita isolante"];
+    div.innerHTML = r.map(n => `<div class="contato-chip" style="background:#f59e0b; color:#0a0f1e" onclick="document.getElementById('novoMaterialNome').value='${n}';document.getElementById('novoMaterialQtd').value='10'">⚡ + ${n}</div>`).join("");
+}
+function limparListaMateriais() { if(confirm("⚠️ Tem certeza que deseja limpar toda a lista?")) { materiaisObra=[]; renderListaMateriaisObra(); alert("🗑️ Lista limpa!"); } }
+function salvarListaMateriais() {
+    let nome = document.getElementById("obraNome").value;
+    if(!nome) { alert("🏗️ Digite o nome da obra!"); return; }
+    if(materiaisObra.length===0) { alert("📦 Adicione materiais à lista!"); return; }
+    listasSalvas.push({id:Date.now(), nome, data:document.getElementById("dataCompra").value, materiais:[...materiaisObra]});
+    localStorage.setItem("florencio_listas_materiais", JSON.stringify(listasSalvas));
+    alert(`✅ Lista "${nome}" salva com sucesso!`);
+    carregarListasSalvas();
+}
+function carregarListasSalvas() {
+    let l = localStorage.getItem("florencio_listas_materiais");
+    if(l) listasSalvas = JSON.parse(l);
+    let div = document.getElementById("listasSalvasDiv");
+    if(!div) return;
+    if(listasSalvas.length===0) { div.innerHTML=""; return; }
+    div.innerHTML = "<h3>📋 Listas Salvas</h3>" + listasSalvas.slice(-5).reverse().map(l=>`<div class="material-lista-item" onclick="carregarListaSalva(${l.id})"><div><strong>🏗️ ${l.nome}</strong><br><small>📅 ${l.data||"Sem data"}</small></div><div>📦 ${l.materiais.length} itens</div></div>`).join("");
+}
+function carregarListaSalva(id) {
+    let l = listasSalvas.find(l=>l.id===id);
+    if(l) { materiaisObra = [...l.materiais]; document.getElementById("obraNome").value = l.nome; document.getElementById("dataCompra").value = l.data||new Date().toISOString().slice(0,10); renderListaMateriaisObra(); alert(`✅ Lista "${l.nome}" carregada!`); }
+}
+function enviarListaFornecedor() {
+    let fone = document.getElementById("fornecedorWhatsApp").value;
+    let obra = document.getElementById("obraNome").value;
+    if(!fone) { alert("📱 Digite o WhatsApp do fornecedor!"); return; }
+    if(materiaisObra.length===0) { alert("📦 Adicione materiais à lista!"); return; }
+    let msg = `*📋 LISTA DE MATERIAIS - ${obra||"OBRA"}*\n📅 Data: ${new Date().toLocaleDateString()}\n\n📦 MATERIAIS NECESSÁRIOS:\n`;
+    for(let m of materiaisObra) msg += `• ${m.nome}: ${m.quantidade} unidades\n`;
+    msg += `\n---\n⚡ Florêncio Eletricista\n📞 Entre em contato para entrega.`;
+    let n = fone.replace(/\D/g,'');
+    if(n.length<10) { alert("📱 Número inválido!"); return; }
+    window.open(`https://wa.me/${n}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+// ==================== CÁLCULO ELÉTRICO ====================
+function calcularEletrico() {
+    let p = parseFloat(document.getElementById("potenciaCalc").value);
+    let t = parseFloat(document.getElementById("tensaoCalc").value);
+    if(!p||!t) { alert("⚠️ Informe potência e tensão!"); return; }
+    let c = p/t;
+    let dis = Math.ceil(c*1.25);
+    let bit = c<=20?"2.5mm²":c<=32?"4mm²":"6mm²";
+    document.getElementById("resultadoCalc").innerHTML = `<strong>📊 RESULTADOS:</strong><br>⚡ Corrente: ${c.toFixed(1)}A<br>🔌 Disjuntor sugerido: ${dis}A<br>🔧 Cabo fase/neutro: ${bit}`;
+    window.ultimoCalc = {c,dis,bit};
+}
+function gerarMateriaisCalculo() {
+    if(window.ultimoCalc) {
+        materiaisObra.push({nome:`Cabo ${window.ultimoCalc.bit}`, quantidade:30});
+        materiaisObra.push({nome:`Disjuntor ${window.ultimoCalc.dis}A`, quantidade:1});
+        renderListaMateriaisObra();
+        alert("✅ Materiais adicionados à lista!");
+        fecharModal('eletricoModal');
+        abrirModal('materiaisModal');
+    } else { alert("⚠️ Calcule primeiro!"); }
+}
+
+// ==================== AGENDA ====================
+function salvarAgenda() {
+    let select = document.getElementById("agendaClienteSelect");
+    let clienteId = parseInt(select.value);
+    let clienteNome = select.options[select.selectedIndex]?.text || "";
+    let d = document.getElementById("agendaData").value;
+    if(!clienteId || !d) { alert("📅 Selecione um cliente e preencha data/hora!"); return; }
+    agenda.push({clienteId, cliente:clienteNome, whatsApp:document.getElementById("agendaWhatsApp").value, data:d, status:document.getElementById("agendaStatus").value});
+    localStorage.setItem("florencio_agenda", JSON.stringify(agenda));
+    renderAgenda();
+    alert("✅ Agendamento salvo!");
+}
+function renderAgenda() {
+    let div = document.getElementById("listaAgendaDiv");
+    if(!div) return;
+    let a = localStorage.getItem("florencio_agenda");
+    if(a) agenda = JSON.parse(a);
+    if(agenda.length===0) { div.innerHTML="<div class='card-item'>📭 Nenhum agendamento</div>"; return; }
+    div.innerHTML = agenda.map(a=>`<div class="card-item"><strong>👤 ${a.cliente}</strong><br>📅 ${a.data}<br>📌 Status: ${a.status}</div>`).join("");
+}
+
+// ==================== RECIBO ====================
+function assinarRecibo() { let n = prompt("✍️ Digite o nome para assinar"); if(n) document.getElementById("assinaturaNome").value = n; }
+function gerarPDFRecibo() {
+    const {jsPDF}=window.jspdf;
+    let d = new jsPDF();
+    d.setFontSize(16);
+    d.text("⚡ FLORÊNCIO ELETRICISTA - RECIBO", 20, 20);
+    let select = document.getElementById("reciboClienteSelect");
+    let clienteNome = select.options[select.selectedIndex]?.text || "";
+    d.text(`👤 Cliente: ${clienteNome}`, 20, 45);
+    d.text(`🔧 Serviço: ${document.getElementById("reciboServico").value}`, 20, 60);
+    d.text(`💰 Valor: R$ ${document.getElementById("reciboValor").value}`, 20, 75);
+    d.text(`✍️ Assinatura: ${document.getElementById("assinaturaNome").value||"Assinado"}`, 20, 95);
+    d.text(`📅 Data: ${new Date().toLocaleDateString()}`, 20, 110);
+    d.save(`recibo_${clienteNome || "cliente"}.pdf`);
+    alert("✅ PDF gerado com sucesso!");
+}
+function enviarReciboWhats() {
+    let t = document.getElementById("reciboTelefone").value;
+    let select = document.getElementById("reciboClienteSelect");
+    let clienteNome = select.options[select.selectedIndex]?.text || "";
+    if(t) window.open(`https://wa.me/${t.replace(/\D/g,'')}?text=${encodeURIComponent(`🧾 RECIBO ELÉTRICO\nCliente: ${clienteNome}\nValor: R$ ${document.getElementById("reciboValor").value}\nServiço concluído! Obrigado.`)}`,'_blank');
+    else alert("📱 Digite o telefone!");
+}
+
+// ==================== ORÇAMENTO ====================
+function renderMateriaisOrcamento() {
+    let div = document.getElementById("listaMateriaisOrc");
+    if(!div) return;
+    if(materiaisOrcamento.length===0) div.innerHTML="<div class='card-item'>📭 Nenhum material. Clique em + Adicionar</div>";
+    else div.innerHTML = materiaisOrcamento.map((m,i)=>`<div class="material-row"><input type="text" value="${m.nome}" id="matNome${i}" style="flex:2"><input type="number" value="${m.quantidade}" id="matQtd${i}" style="flex:1"><input type="number" value="${m.preco}" id="matPreco${i}" step="0.01" style="flex:1"><button onclick="removerMaterialOrc(${i})" class="btn-danger">X</button></div>`).join("");
+}
+function adicionarMaterialOrc() { materiaisOrcamento.push({nome:"Novo material",quantidade:1,preco:0}); renderMateriaisOrcamento(); }
+function removerMaterialOrc(i) { materiaisOrcamento.splice(i,1); renderMateriaisOrcamento(); calcTotalOrcamento(); }
+function calcTotalOrcamento() { let total = materiaisOrcamento.reduce((s,m)=>s+(m.quantidade||1)*(m.preco||0),0); document.getElementById("totalMateriaisOrc").innerHTML=`💰 Materiais: R$ ${total.toFixed(2)}`; let geral = total+(parseFloat(document.getElementById("maoDeObra").value)||0)-(parseFloat(document.getElementById("descontoOrc").value)||0); document.getElementById("totalOrcamento").innerText=geral.toFixed(2); }
+function atualizarOrcamento() { for(let i=0;i<materiaisOrcamento.length;i++){ let n=document.getElementById(`matNome${i}`); let q=document.getElementById(`matQtd${i}`); let p=document.getElementById(`matPreco${i}`); if(n) materiaisOrcamento[i].nome=n.value; if(q) materiaisOrcamento[i].quantidade=parseFloat(q.value)||0; if(p) materiaisOrcamento[i].preco=parseFloat(p.value)||0; } calcTotalOrcamento(); alert("✅ Orçamento atualizado!"); }
+function gerarPDFOrcamento() { const {jsPDF}=window.jspdf; let d=new jsPDF(); d.text("⚡ FLORÊNCIO ELETRICISTA - ORÇAMENTO",20,20); let select = document.getElementById("orcClienteSelect"); let clienteNome = select.options[select.selectedIndex]?.text || ""; d.text(`👤 Cliente: ${clienteNome}`,20,45); d.text(`💰 Total: R$ ${document.getElementById("totalOrcamento").innerText}`,20,60); d.save("orcamento.pdf"); alert("✅ PDF gerado!"); }
+function salvarFaturaOrcamento() { let select = document.getElementById("orcClienteSelect"); let clienteNome = select.options[select.selectedIndex]?.text || ""; let t=parseFloat(document.getElementById("totalOrcamento").innerText); if(!clienteNome){alert("👤 Selecione um cliente!");return;} faturas.push({id:Date.now(),cliente:clienteNome,valor:t,data:new Date().toISOString().slice(0,10),status:"Pendente"}); localStorage.setItem("florencio_faturas",JSON.stringify(faturas)); alert(`✅ Fatura de R$ ${t.toFixed(2)} salva!`); }
+function enviarOrcamentoWhats() { let t=document.getElementById("orcTelefone").value; let total=document.getElementById("totalOrcamento").innerText; let select = document.getElementById("orcClienteSelect"); let clienteNome = select.options[select.selectedIndex]?.text || ""; if(t) window.open(`https://wa.me/${t.replace(/\D/g,'')}?text=${encodeURIComponent(`📋 ORÇAMENTO\nCliente: ${clienteNome}\n💰 Total: R$ ${total}\n📞 Aguardo seu contato!`)}`,'_blank'); else alert("📱 Digite o telefone!"); }
+
+// ==================== DASHBOARD ====================
+function atualizarDashboard() { let f=localStorage.getItem("florencio_faturas"); if(f)faturas=JSON.parse(f); let total=faturas.reduce((s,f)=>s+f.valor,0); let totalPago=faturas.filter(f=>f.status==="Pago").reduce((s,f)=>s+f.valor,0); document.getElementById("dashboardContent").innerHTML=`<div class="dashboard-card"><div class="dashboard-value">💰 R$ ${total.toFixed(2)}</div><div class="dashboard-label">Total em Faturas</div></div><div class="dashboard-card"><div class="dashboard-value">✅ R$ ${totalPago.toFixed(2)}</div><div class="dashboard-label">Recebido</div></div><div class="dashboard-card"><div class="dashboard-value">📋 ${servicos.length}</div><div class="dashboard-label">Serviços Cadastrados</div></div><div class="dashboard-card"><div class="dashboard-value">👥 ${clientes.length}</div><div class="dashboard-label">Clientes Cadastrados</div></div>`; }
+function carregarFaturamento() { let f=localStorage.getItem("florencio_faturas"); if(f)faturas=JSON.parse(f); let total=faturas.reduce((s,f)=>s+f.valor,0); document.getElementById("faturamentoContent").innerHTML=`<div class="dashboard-card"><div class="dashboard-value">💰 R$ ${total.toFixed(2)}</div><div class="dashboard-label">Total do Período</div></div>`; }
+function carregarFechamentoMensal() { let f=localStorage.getItem("florencio_faturas"); if(f)faturas=JSON.parse(f); let total=faturas.reduce((s,f)=>s+f.valor,0); document.getElementById("fechamentoContent").innerHTML=`<div class="dashboard-card"><div class="dashboard-value">💰 R$ ${total.toFixed(2)}</div><div class="dashboard-label">Faturamento do Mês</div></div><div class="finance-row"><strong>🎯 Meta:</strong> R$ 5.000,00</div><div class="finance-row"><strong>📊 Percentual:</strong> ${((total/5000)*100).toFixed(1)}%</div>`; }
+function gerarRelatorioFatura() { const {jsPDF}=window.jspdf; let d=new jsPDF(); d.text("RELATÓRIO DE FATURAMENTO",20,20); d.save("relatorio.pdf"); alert("✅ Relatório gerado!"); }
+function gerarPDFFechamento() { const {jsPDF}=window.jspdf; let d=new jsPDF(); d.text("FECHAMENTO MENSAL",20,20); d.save("fechamento.pdf"); alert("✅ PDF gerado!"); }
+
+// ==================== WHATSAPP ====================
+function buscarContatoWhats() { let b=document.getElementById("buscaContatoWhats").value.toLowerCase(); let r=clientes.filter(c=>c.nome.toLowerCase().includes(b)); document.getElementById("contatosRapidosDiv").innerHTML=r.slice(0,5).map(c=>`<div class="contato-chip" onclick="document.getElementById('whatsNumero').value='${c.whatsApp}'">📱 ${c.nome}</div>`).join(""); if(!b) carregarContatosRapidos(); }
+function carregarContatosRapidos() { document.getElementById("contatosRapidosDiv").innerHTML=clientes.slice(0,6).map(c=>`<div class="contato-chip" onclick="document.getElementById('whatsNumero').value='${c.whatsApp}'">📱 ${c.nome}</div>`).join(""); if(clientes.length===0) document.getElementById("contatosRapidosDiv").innerHTML="<div class='card-item'>📭 Nenhum contato salvo</div>"; }
+function enviarWhatsApp() { let n=document.getElementById("whatsNumero").value.replace(/\D/g,''); let m=document.getElementById("whatsMensagem").value; if(!n||!m){alert("📱 Preencha número e mensagem!");return;} window.open(`https://wa.me/${n}?text=${encodeURIComponent(m)}`,'_blank'); }
+function enviarWhatsAppNumero(numero, mensagem) { let n = numero.replace(/\D/g,''); if(n.length<10) return; window.open(`https://wa.me/${n}?text=${encodeURIComponent(mensagem)}`,'_blank'); }
+function setarModeloOrcamento() { document.getElementById("whatsMensagem").value="Olá! Faço orçamentos elétricos sem compromisso. Aguardo seu contato! ⚡ Florêncio Eletricista"; }
+function setarModeloRecibo() { document.getElementById("whatsMensagem").value="Serviço elétrico concluído com sucesso! Obrigado pela confiança! 🧾 Florêncio Eletricista"; }
+function setarModeloLembrete() { document.getElementById("whatsMensagem").value="Lembrete: temos um serviço agendado. Confirma presença? 📅 Florêncio Eletricista"; }
+
+// ==================== CALCULADORA ====================
+function atualizarDisplayCalc() { document.getElementById("calcDisplay").innerText = calcValor; }
+function calcClick(v) {
+    if(v==='C'){ calcValor="0"; calcOperador=null; calcValorAnterior=null; calcLimparDisplay=false; atualizarDisplayCalc(); return; }
+    if(v==='CE'){ calcValor="0"; calcLimparDisplay=false; atualizarDisplayCalc(); return; }
+    if(v==='='){ if(calcOperador&&calcValorAnterior!==null){ let a=parseFloat(calcValor), b=parseFloat(calcValorAnterior), r; switch(calcOperador){ case'+':r=b+a;break; case'-':r=b-a;break; case'*':r=b*a;break; case'/':r=a!==0?b/a:0;break; default:r=a; } calcValor=r.toString(); calcOperador=null; calcValorAnterior=null; calcLimparDisplay=true; atualizarDisplayCalc(); } return; }
+    if(['+','-','*','/'].includes(v)){ calcOperador=v; calcValorAnterior=calcValor; calcLimparDisplay=true; return; }
+    if(v==='.'){ if(!calcValor.includes('.')) calcValor+='.'; atualizarDisplayCalc(); return; }
+    if(calcLimparDisplay){ calcValor=v; calcLimparDisplay=false; } else { calcValor=calcValor==="0"?v:calcValor+v; }
+    atualizarDisplayCalc();
+}
+
+// INICIALIZAR
+carregarClientes();
+</script>
+</body>
+</html>
